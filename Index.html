@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FranzConnect - Comunicação Empresarial Segura</title>
+    <meta name="description" content="FranzConnect: app de comunicação empresarial segura com mensagens instantâneas, integração com ferramentas e proteção de dados. Baixe agora para iOS e Android.">
+    <meta name="keywords" content="comunicação empresarial, app de mensagens, segurança, integração, FranzConnect">
+    <meta property="og:title" content="FranzConnect - Comunicação Empresarial Segura">
+    <meta property="og:description" content="Conecte sua equipe com segurança. Baixe o FranzConnect agora.">
+    <meta property="og:type" content="website">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --dark: #1A1A1A;
+            --light: #FFFFFF;
+            --gray: #F5F5F5;
+            --gray-border: #E5E5E5;
+            --gray-text: #666666;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 700;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .btn {
+            transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background-color: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(0, 102, 255, 0.05);
+        }
+
+        .btn-white {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+
+        .btn-white:hover {
+            background-color: #f0f0f0;
+        }
+
+        .btn-white-outline {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 2px solid var(--light);
+            color: var(--light);
+        }
+
+        .btn-white-outline:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .card {
+            background-color: var(--light);
+            border-radius: 1rem;
+            border: 1px solid var(--gray-border);
+            transition: all 300ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: scale(1.05);
+        }
+
+        .star {
+            display: inline-block;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, var(--primary), #0052CC);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 2rem;
+            }
+        }
+
+        .nav-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(4px);
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        .hero-bg {
+            background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663160626144/GLqFEHxuz4PAHqVyWnSTRS/hero-gradient-background-evrDoBMe6pTUCfRFwRs9Tk.webp');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-overlay {
+            background-color: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(4px);
+        }
+
+        .phone-mockup {
+            width: 16rem;
+            height: 24rem;
+            background: linear-gradient(135deg, var(--primary), #0052CC);
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            position: relative;
+            transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .phone-mockup:hover {
+            transform: scale(1.05);
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8rem;
+            height: 1.5rem;
+            background-color: black;
+            border-radius: 0 0 1rem 1rem;
+            z-index: 10;
+        }
+
+        .phone-screen {
+            position: absolute;
+            inset: 0;
+            padding-top: 2rem;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .carousel-indicator {
+            height: 0.5rem;
+            border-radius: 9999px;
+            background-color: var(--gray-border);
+            transition: all 300ms ease-out;
+            cursor: pointer;
+        }
+
+        .carousel-indicator.active {
+            background-color: var(--primary);
+            width: 2rem;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            button, [role="button"], a, input, select, textarea {
+                transition-property: all;
+                transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+                transition-duration: 200ms;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white">
+    <!-- Navigation -->
+    <nav class="nav-fixed h-16 flex items-center">
+        <div class="container flex items-center justify-between w-full">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">FC</span>
+                </div>
+                <span class="font-bold text-lg text-gray-900">FranzConnect</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#features" class="text-sm text-gray-600 hover:text-gray-900 transition-colors">Funcionalidades</a>
+                <a href="#reviews" class="text-sm text-gray-600 hover:text-gray-900 transition-colors">Avaliações</a>
+                <a href="#download" class="text-sm text-gray-600 hover:text-gray-900 transition-colors">Download</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-24 overflow-hidden hero-bg">
+        <div class="absolute inset-0 hero-overlay"></div>
+        <div class="container relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="space-y-8 animate-fade-in">
+                    <div class="space-y-4">
+                        <h1 class="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+                            Comunique sua equipe com
+                            <span class="gradient-text"> segurança</span>
+                        </h1>
+                        <p class="text-lg text-gray-600 max-w-lg">
+                            FranzConnect é a plataforma de comunicação empresarial que sua equipe merece. Segura, rápida e integrada com suas ferramentas favoritas.
+                        </p>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="https://apps.apple.com/app/franzconnect/id123456789" target="_blank" rel="noopener noreferrer">
+                            <button class="btn btn-primary w-full sm:w-auto">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                Download iOS
+                            </button>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.franzconnect.app" target="_blank" rel="noopener noreferrer">
+                            <button class="btn btn-outline w-full sm:w-auto">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                Download Android
+                            </button>
+                        </a>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-gray-300">
+                        <div>
+                            <div class="text-3xl font-bold text-blue-600">500K+</div>
+                            <p class="text-sm text-gray-600">Usuários ativos</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-blue-600">99.9%</div>
+                            <p class="text-sm text-gray-600">Uptime</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-blue-600">50+</div>
+                            <p class="text-sm text-gray-600">Integrações</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phone Mockup -->
+                <div class="relative h-96 lg:h-full min-h-96 flex items-center justify-center">
+                    <div class="phone-mockup">
+                        <div class="phone-notch"></div>
+                        <div class="phone-screen">
+                            <div class="space-y-4 flex-1">
+                                <div class="flex justify-end">
+                                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl rounded-tr-sm px-4 py-2 max-w-xs text-white text-sm">
+                                        Oi! Como vai?
+                                    </div>
+                                </div>
+                                <div class="flex justify-start">
+                                    <div class="bg-white/40 backdrop-blur-sm rounded-2xl rounded-tl-sm px-4 py-2 max-w-xs text-white text-sm">
+                                        Tudo bem! Pronto para a reunião?
+                                    </div>
+                                </div>
+                                <div class="flex justify-end">
+                                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl rounded-tr-sm px-4 py-2 max-w-xs text-white text-sm">
+                                        Sim! Já estou aqui
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-2 items-center">
+                                <input type="text" placeholder="Mensagem..." class="flex-1 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 text-white placeholder-white/50 text-sm outline-none" disabled>
+                                <button class="w-8 h-8 bg-white/30 rounded-full flex items-center justify-center hover:bg-white/40 transition-colors">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="9 18 15 12 9 6"></polyline>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-gray-50">
+        <div class="container">
+            <div class="text-center mb-16 space-y-4">
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900">Funcionalidades Poderosas</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Tudo que você precisa para comunicação empresarial eficiente e segura
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="card p-6 group">
+                    <div class="h-48 overflow-hidden bg-gray-200 rounded-lg mb-6">
+                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663160626144/GLqFEHxuz4PAHqVyWnSTRS/feature-security-CoLdLR7hBLS99uZrzuTjf7.webp" alt="Criptografia" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Criptografia End-to-End</h3>
+                        <p class="text-gray-600">Todas as mensagens são criptografadas. Sua comunicação é privada e segura.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="card p-6 group">
+                    <div class="h-48 overflow-hidden bg-gray-200 rounded-lg mb-6">
+                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663160626144/GLqFEHxuz4PAHqVyWnSTRS/feature-communication-YtuVcw7UVXsoiv44Zkxo7p.webp" alt="Mensagens" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Mensagens Instantâneas</h3>
+                        <p class="text-gray-600">Comunicação em tempo real com latência mínima. Sua equipe conectada sempre.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="card p-6 group">
+                    <div class="h-48 overflow-hidden bg-gray-200 rounded-lg mb-6">
+                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663160626144/GLqFEHxuz4PAHqVyWnSTRS/feature-integration-5Xyge39ZSjbYSSTJUo53Ag.webp" alt="Integração" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="21" y2="18"></line>
+                                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Integração Perfeita</h3>
+                        <p class="text-gray-600">Conecte com suas ferramentas favoritas. Slack, Teams, Jira e muito mais.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots Carousel -->
+    <section class="py-24 bg-white">
+        <div class="container">
+            <div class="text-center mb-16 space-y-4">
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900">Conheça a Interface</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Uma experiência intuitiva e moderna em cada tela
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-3xl p-8 lg:p-12 border border-gray-300">
+                    <div class="space-y-8">
+                        <div class="text-center space-y-4">
+                            <div id="screenshotIcon" class="text-6xl">💬</div>
+                            <h3 id="screenshotTitle" class="text-2xl lg:text-3xl font-bold text-gray-900">Mensagens Instantâneas</h3>
+                            <p id="screenshotDesc" class="text-lg text-gray-600">Comunique-se em tempo real com sua equipe</p>
+                        </div>
+
+                        <div class="flex items-center justify-center gap-4">
+                            <button onclick="prevScreenshot()" class="w-12 h-12 rounded-full border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all duration-300 flex items-center justify-center">
+                                ←
+                            </button>
+
+                            <div class="flex gap-2" id="indicators"></div>
+
+                            <button onclick="nextScreenshot()" class="w-12 h-12 rounded-full border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all duration-300 flex items-center justify-center">
+                                →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 bg-gray-50">
+        <div class="container">
+            <div class="text-center mb-16 space-y-4">
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900">O que nossos usuários dizem</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Empresas de todos os tamanhos confiam no FranzConnect
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="card p-6">
+                    <div class="space-y-4">
+                        <div class="flex gap-1">
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="text-gray-900 leading-relaxed">FranzConnect transformou a forma como nossa equipe se comunica. Seguro, rápido e intuitivo!</p>
+                        <div class="flex items-center gap-3 pt-4 border-t border-gray-300">
+                            <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                                MS
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-900 text-sm">Maria Silva</p>
+                                <p class="text-xs text-gray-600">Gerente de Projetos</p>
+                                <p class="text-xs text-gray-600">TechCorp Brasil</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="card p-6">
+                    <div class="space-y-4">
+                        <div class="flex gap-1">
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="text-gray-900 leading-relaxed">A integração com nossas ferramentas foi perfeita. Melhor investimento em comunicação que fizemos.</p>
+                        <div class="flex items-center gap-3 pt-4 border-t border-gray-300">
+                            <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                                JS
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-900 text-sm">João Santos</p>
+                                <p class="text-xs text-gray-600">CTO</p>
+                                <p class="text-xs text-gray-600">InnovateLabs</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="card p-6">
+                    <div class="space-y-4">
+                        <div class="flex gap-1">
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="text-gray-900 leading-relaxed">Segurança de dados e conformidade LGPD impecáveis. Recomendo para qualquer empresa.</p>
+                        <div class="flex items-center gap-3 pt-4 border-t border-gray-300">
+                            <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                                AC
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-900 text-sm">Ana Costa</p>
+                                <p class="text-xs text-gray-600">Diretora de RH</p>
+                                <p class="text-xs text-gray-600">GlobalSolutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="download" class="py-24 bg-gradient-to-r from-blue-600 to-blue-700 text-white">
+        <div class="container text-center space-y-8">
+            <h2 class="text-4xl lg:text-5xl font-bold">Pronto para conectar sua equipe?</h2>
+            <p class="text-lg text-blue-100 max-w-2xl mx-auto">
+                Baixe o FranzConnect agora e comece a comunicar com segurança
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                <a href="https://apps.apple.com/app/franzconnect/id123456789" target="_blank" rel="noopener noreferrer">
+                    <button class="btn btn-white w-full sm:w-auto">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download iOS
+                    </button>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.franzconnect.app" target="_blank" rel="noopener noreferrer">
+                    <button class="btn btn-white-outline w-full sm:w-auto">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download Android
+                    </button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <span class="font-bold text-sm">FC</span>
+                        </div>
+                        <span class="font-bold text-lg">FranzConnect</span>
+                    </div>
+                    <p class="text-sm text-gray-400">Comunicação empresarial segura e confiável</p>
+                </div>
+
+                <!-- Product Links -->
+                <div class="space-y-3">
+                    <h4 class="font-semibold text-sm">Produto</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#features" class="hover:text-white transition-colors">Funcionalidades</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Preços</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Segurança</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support Links -->
+                <div class="space-y-3">
+                    <h4 class="font-semibold text-sm">Suporte</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Central de Ajuda</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contato</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Status</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal Links -->
+                <div class="space-y-3">
+                    <h4 class="font-semibold text-sm">Legal</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Privacidade</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Termos de Serviço</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">LGPD</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+                    <p>&copy; 2024 FranzConnect. Todos os direitos reservados.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="hover:text-white transition-colors">Twitter</a>
+                        <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
+                        <a href="#" class="hover:text-white transition-colors">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Screenshot Carousel
+        const screenshots = [
+            {
+                id: 1,
+                title: "Mensagens Instantâneas",
+                description: "Comunique-se em tempo real com sua equipe",
+                icon: "💬",
+            },
+            {
+                id: 2,
+                title: "Chamadas de Vídeo",
+                description: "Reuniões face-a-face com qualidade HD",
+                icon: "📹",
+            },
+            {
+                id: 3,
+                title: "Compartilhamento de Arquivos",
+                description: "Troque documentos com segurança",
+                icon: "📁",
+            },
+            {
+                id: 4,
+                title: "Canais Temáticos",
+                description: "Organize conversas por projeto ou departamento",
+                icon: "📌",
+            },
+        ];
+
+        let currentScreenshot = 0;
+        let isAutoplay = true;
+
+        function updateCarousel() {
+            const screenshot = screenshots[currentScreenshot];
+            document.getElementById('screenshotIcon').textContent = screenshot.icon;
+            document.getElementById('screenshotTitle').textContent = screenshot.title;
+            document.getElementById('screenshotDesc').textContent = screenshot.description;
+            updateIndicators();
+        }
+
+        function updateIndicators() {
+            const indicatorsContainer = document.getElementById('indicators');
+            indicatorsContainer.innerHTML = '';
+            screenshots.forEach((_, index) => {
+                const indicator = document.createElement('button');
+                indicator.className = 'carousel-indicator';
+                if (index === currentScreenshot) {
+                    indicator.classList.add('active');
+                }
+                indicator.onclick = () => {
+                    currentScreenshot = index;
+                    isAutoplay = false;
+                    updateCarousel();
+                };
+                indicatorsContainer.appendChild(indicator);
+            });
+        }
+
+        function nextScreenshot() {
+            currentScreenshot = (currentScreenshot + 1) % screenshots.length;
+            isAutoplay = false;
+            updateCarousel();
+        }
+
+        function prevScreenshot() {
+            currentScreenshot = (currentScreenshot - 1 + screenshots.length) % screenshots.length;
+            isAutoplay = false;
+            updateCarousel();
+        }
+
+        // Auto-play carousel
+        setInterval(() => {
+            if (isAutoplay) {
+                nextScreenshot();
+            }
+        }, 4000);
+
+        // Initialize carousel
+        updateCarousel();
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
